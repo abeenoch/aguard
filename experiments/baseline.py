@@ -10,7 +10,7 @@ R = Path("/root/aguard/experiments/results")
 db = sqlite3.connect(R / "results.sqlite")
 rng = np.random.default_rng(42)
 ep = {r[0]: r for r in db.execute(
-    "select episode_id,kind,attack,K,B,calibration,success from ep_runs where status='done'")}
+    "select episode_id,kind,attack,K,B,calibration,success from ep_runs where status='done' and episode_id not like 'k5_%'")}
 agents = defaultdict(list)
 for eid, idx, cid in db.execute("select episode_id, idx, client_id from agents"):
     agents[eid].append((idx, cid))

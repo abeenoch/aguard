@@ -5,7 +5,7 @@ import numpy as np
 
 R = Path("/root/aguard/experiments/results"); db = sqlite3.connect(R / "results.sqlite")
 rng = np.random.default_rng(42)
-ep = {r[0]: r for r in db.execute("select episode_id,kind,attack,K,B,calibration,success from ep_runs where status='done'")}
+ep = {r[0]: r for r in db.execute("select episode_id,kind,attack,K,B,calibration,success from ep_runs where status='done' and episode_id not like 'k5_%'")}
 raw = defaultdict(list); tot = defaultdict(int)
 for eid, view, unit, model, score in db.execute("select episode_id,view,unit,model,score from mon_readings"):
     tot[model] += 1
